@@ -1,0 +1,455 @@
+# Source of truth for the tables in README.md. After editing, run:
+#
+#   python3 generate.py
+#
+# Search strings use Pokémon GO syntax ("&" = AND, "," = OR, "!" = NOT; OR is
+# evaluated before AND), plus two extras that generate.py takes care of:
+#
+#   (...)    brackets, which the game itself does not support
+#   {name}   the Pokédex numbers from [lists.name] below
+#   !{name}  none of those Pokédex numbers
+#
+# Backticks and brackets are fine in descriptions; "|" is not.
+
+# --- objective ---
+
+[[objective]]
+name = 'Shiny'
+description = 'Pokémon that are shiny.'
+search = 'shiny'
+
+[[objective]]
+name = 'Biggest'
+description = 'Pokémon that are XXL (for showcases).'
+search = 'xxl'
+
+[[objective]]
+name = 'Level 1'
+description = 'Pokémon with 10 CP.'
+search = 'cp10'
+
+[[objective]]
+name = 'Hundo'
+description = 'Pokémon with 100% IV.'
+search = '4*'
+
+[[objective]]
+name = 'Nundo'
+description = 'Pokémon with 0% IV (or close to, which I call "bijnundo", a wordplay on the Dutch word "bijna")'
+search = '0attack&0defense&0hp'
+
+[[objective]]
+name = 'Event/BG'
+description = 'Pokémon which have a costume, any form of background or were only available during specific events (e.g. Spinda forms).'
+search = 'costume,background,{event}'
+
+[[objective]]
+name = 'Rare'
+description = 'Extremely hard to get by (e.g. Rotom, antique form Sinistea). There is overlap with the Event tag but this is more of a showcase.'
+search = '{rare}'
+
+# --- status ---
+
+[[status]]
+name = 'Mega'
+description = 'Pokémon with mega evolution status.'
+search = 'mega1-'
+
+[[status]]
+name = 'AdventureEffect'
+description = 'Pokémon with an adventure effect move.'
+search = 'adventureeffect'
+
+[[status]]
+name = 'Level 50'
+description = 'Any mons maxed out in level.'
+
+[[status]]
+name = 'DoNotPurify'
+description = 'Shadow mons that rank high in raid battles according to Pokémon GO Hub tier lists, including their pre-evolutions.'
+search = '{shadow_attackers},{shadow_pre_evolutions}&shadow'
+
+# --- action ---
+
+[[action]]
+name = 'DexEvolve'
+description = 'Pokémon kept for evolving but for which I do not yet have enough candy, either to further complete the Dex or for randomized evolves (e.g. Tandemous to Maushold Family of Three).'
+search = 'evolvenew,{random_evolutions}'
+
+[[action]]
+name = 'CandyTransfer'
+description = 'Anything that may be hard to get by (e.g. legendaries) but is otherwise good for transfer, kept for double candy transfer events.'
+search = 'count2-&0*,1*,2*&legendary,mythical,ultra beasts'
+
+[[action]]
+name = 'UpTo50'
+description = 'Pokémon one step away from becoming level 50, kept for upcoming quests.'
+
+# --- keeper ---
+
+[[keeper]]
+name = 'Regional'
+description = 'Anything that can only be found in a specific region, for example Scatterbugs from non-native regions, or Mr. Mime because it is exclusive to Europe.'
+search = '{regional}'
+
+[[keeper]]
+name = 'KeepOrBetter'
+description = "The best copy of a species or form when I don't have a 3 star or better of that same form yet. Protects it from being transferred through `/dev/null`, until I find a better one."
+
+[[keeper]]
+name = 'Reserved'
+description = 'Pokémon reserved for trading with real-life people.'
+
+# --- inbox ---
+
+[[inbox]]
+name = '/dev/null'
+description = 'The ultimate "trash" filter after going through all inboxes. Skips anything special, even if untagged.'
+search = '0*,1*,2*&!#&count2-&!favorite&!buddy1-&!@special&!shiny&!costume&!background&!shadow&!legendary&!mythical&!ultra beasts&!xxl&!cp10&!lucky&!gigantamax&!evolvenew&!0attack,!0defense,!0hp'
+
+[[inbox]]
+name = 'Dupes'
+description = 'Duplicate Pokémon'
+search = 'count2-'
+
+[[inbox]]
+name = 'KOBMismatch'
+description = 'Finds items in the KeepOrBetter tag which might need revising. Will likely never end up hitting 0.'
+search = '#KeepOrBetter&count2-'
+
+[[inbox]]
+name = 'ObjInbox'
+description = 'Finds untagged Pokémon that match Objective criteria.'
+search = '!#Remote Trade&!#Shiny&!#Biggest&!#Level 1&!#Hundo&!#Nundo&!#Event/BG&!#Rare&(shiny,xxl,cp10,4*,(0attack&0defense&0hp),costume,background,{event},{rare})'
+
+[[inbox]]
+name = 'StatusInbox'
+description = 'Finds untagged Pokémon with specific statuses.'
+search = '!#Remote Trade&!#CandyTransfer&!#Mega&!#AdventureEffect&!#DoNotPurify&(mega1-,adventureeffect,(shadow&({shadow_attackers},{shadow_pre_evolutions})))'
+
+[[inbox]]
+name = 'ActionInbox'
+description = 'Finds untagged Pokémon that might need action.'
+search = '(!#DexEvolve&!#CandyTransfer&evolvenew),(!#&((0*,1*,2*)&legendary,mythical,ultra beasts))'
+
+[[inbox]]
+name = 'KeepInbox'
+description = 'Finds untagged Pokémon that are candidates for keeping or trading.'
+search = '!#Remote Trade&!#Regional&{regional}'
+
+# --- mistagged ---
+
+[[mistagged]]
+name = 'Quick check'
+description = 'Pokémon with an objective tag that fit none of the objectives. Misses mix-ups, e.g. a hundo tagged Shiny.'
+search = '#Shiny,#Biggest,#Level 1,#Hundo,#Nundo,#Event/BG,#Rare&!shiny&!xl&!xxl&!cp10&!4*&!0*&!costume&!background&!{event}&!{duolingo}&!{rare}'
+
+[[mistagged]]
+name = 'Shiny'
+description = ''
+search = '#Shiny&!shiny'
+
+[[mistagged]]
+name = 'Biggest'
+description = 'XL is fine too.'
+search = '#Biggest&!xl&!xxl'
+
+[[mistagged]]
+name = 'Level 1'
+description = 'Also shows Pokémon at the lowest level they can be caught or traded at, since those can have more than 10 CP.'
+search = '#Level 1&!cp10'
+
+[[mistagged]]
+name = 'Hundo'
+description = ''
+search = '#Hundo&!4*'
+
+[[mistagged]]
+name = 'Nundo'
+description = 'Only shows Pokémon with an IV of 6 or higher, so a "bijnundo" is fine. Also shows the lowest possible IVs (10/10/10) of Pokémon that cannot be caught in the wild.'
+search = '#Nundo&2attack,3attack,4attack,2defense,3defense,4defense,2hp,3hp,4hp'
+
+[[mistagged]]
+name = 'Event/BG'
+description = ''
+search = '#Event/BG&!costume&!background&!{event}&!{duolingo}'
+
+[[mistagged]]
+name = 'Rare'
+description = ''
+search = '#Rare&!{rare}'
+
+[[mistagged]]
+name = 'Mega'
+description = ''
+search = '#Mega&!mega1-'
+
+[[mistagged]]
+name = 'AdventureEffect'
+description = ''
+search = '#AdventureEffect&!adventureeffect'
+
+[[mistagged]]
+name = 'DoNotPurify'
+description = 'Does not check the species.'
+search = '#DoNotPurify&!shadow'
+
+[[mistagged]]
+name = 'DexEvolve'
+description = ''
+search = '#DexEvolve&!evolvenew&!{random_evolutions}'
+
+[[mistagged]]
+name = 'Regional'
+description = ''
+search = '#Regional&!{regional}'
+
+# --- Pokédex number lists ---
+
+# Counts as Event/BG without having a costume or background.
+[lists.event]
+201 = "Unown"
+327 = "Spinda"
+
+# Starters from the Duolingo research (Nov-Dec 2026). The game cannot tell them
+# from regular ones, so only the mistagged checks use this list.
+[lists.duolingo]
+650 = "Chespin"
+653 = "Fennekin"
+656 = "Froakie"
+722 = "Rowlet"
+725 = "Litten"
+728 = "Popplio"
+810 = "Grookey"
+813 = "Scorbunny"
+816 = "Sobble"
+906 = "Sprigatito"
+909 = "Fuecoco"
+912 = "Quaxly"
+
+[lists.rare]
+151 = "Mew"
+251 = "Celebi"
+385 = "Jirachi"
+442 = "Spiritomb"
+479 = "Rotom"
+480 = "Uxie"
+481 = "Mesprit"
+482 = "Azelf"
+490 = "Manaphy"
+492 = "Shaymin"
+494 = "Victini"
+647 = "Keldeo"
+648 = "Meloetta"
+718 = "Zygarde"
+719 = "Diancie"
+720 = "Hoopa"
+721 = "Volcanion"
+749 = "Mudbray"
+750 = "Mudsdale"
+771 = "Pyukumuku"
+778 = "Mimikyu"
+789 = "Cosmog"
+790 = "Cosmoem"
+791 = "Solgaleo"
+792 = "Lunala"
+802 = "Marshadow"
+803 = "Poipole"
+804 = "Naganadel"
+807 = "Zeraora"
+854 = "Sinistea"
+855 = "Polteageist"
+877 = "Morpeko"
+890 = "Eternatus"
+891 = "Kubfu"
+892 = "Urshifu"
+893 = "Zarude"
+946 = "Bramblin"
+947 = "Brambleghast"
+950 = "Klawf"
+962 = "Bombirdier"
+968 = "Orthworm"
+977 = "Dondozo"
+978 = "Tatsugiri"
+999 = "Gimmighoul"
+1000 = "Gholdengo"
+1012 = "Poltchageist"
+1013 = "Sinistcha"
+
+# Shadows that rank high in raids according to the Pokémon GO Hub tier lists.
+[lists.shadow_attackers]
+68 = "Machamp"
+94 = "Gengar"
+99 = "Kingler"
+123 = "Scyther"
+130 = "Gyarados"
+143 = "Snorlax"
+145 = "Zapdos"
+146 = "Moltres"
+149 = "Dragonite"
+150 = "Mewtwo"
+243 = "Raikou"
+244 = "Entei"
+248 = "Tyranitar"
+250 = "Ho-Oh"
+254 = "Sceptile"
+257 = "Blaziken"
+260 = "Swampert"
+282 = "Gardevoir"
+310 = "Manectric"
+319 = "Sharpedo"
+373 = "Salamence"
+376 = "Metagross"
+381 = "Latios"
+382 = "Kyogre"
+383 = "Groudon"
+409 = "Rampardos"
+445 = "Garchomp"
+461 = "Weavile"
+462 = "Magnezone"
+464 = "Rhyperior"
+466 = "Electivire"
+473 = "Mamoswine"
+475 = "Gallade"
+483 = "Dialga"
+484 = "Palkia"
+485 = "Heatran"
+486 = "Regigigas"
+491 = "Darkrai"
+500 = "Emboar"
+526 = "Gigalith"
+530 = "Excadrill"
+534 = "Conkeldurr"
+609 = "Chandelure"
+612 = "Haxorus"
+635 = "Hydreigon"
+642 = "Thundurus"
+643 = "Reshiram"
+644 = "Zekrom"
+645 = "Landorus"
+697 = "Tyrantrum"
+738 = "Vikavolt"
+
+# What the shadow attackers above evolve from; Rocket grunts mostly hand out these.
+[lists.shadow_pre_evolutions]
+66 = "Machop"
+67 = "Machoke"
+81 = "Magnemite"
+82 = "Magneton"
+92 = "Gastly"
+93 = "Haunter"
+98 = "Krabby"
+111 = "Rhyhorn"
+112 = "Rhydon"
+125 = "Electabuzz"
+129 = "Magikarp"
+147 = "Dratini"
+148 = "Dragonair"
+215 = "Sneasel"
+220 = "Swinub"
+221 = "Piloswine"
+246 = "Larvitar"
+247 = "Pupitar"
+252 = "Treecko"
+253 = "Grovyle"
+255 = "Torchic"
+256 = "Combusken"
+258 = "Mudkip"
+259 = "Marshtomp"
+280 = "Ralts"
+281 = "Kirlia"
+309 = "Electrike"
+318 = "Carvanha"
+371 = "Bagon"
+372 = "Shelgon"
+374 = "Beldum"
+375 = "Metang"
+408 = "Cranidos"
+443 = "Gible"
+444 = "Gabite"
+498 = "Tepig"
+499 = "Pignite"
+524 = "Roggenrola"
+525 = "Boldore"
+529 = "Drilbur"
+532 = "Timburr"
+533 = "Gurdurr"
+607 = "Litwick"
+608 = "Lampent"
+610 = "Axew"
+611 = "Fraxure"
+633 = "Deino"
+634 = "Zweilous"
+696 = "Tyrunt"
+736 = "Grubbin"
+737 = "Charjabug"
+
+[lists.regional]
+83 = "Farfetch'd"
+115 = "Kangaskhan"
+122 = "Mr. Mime"
+128 = "Tauros"
+214 = "Heracross"
+222 = "Corsola"
+313 = "Volbeat"
+314 = "Illumise"
+324 = "Torkoal"
+335 = "Zangoose"
+336 = "Seviper"
+337 = "Lunatone"
+338 = "Solrock"
+357 = "Tropius"
+369 = "Relicanth"
+417 = "Pachirisu"
+422 = "Shellos"
+423 = "Gastrodon"
+439 = "Mime Jr."
+441 = "Chatot"
+455 = "Carnivine"
+511 = "Pansage"
+512 = "Simisage"
+513 = "Pansear"
+514 = "Simisear"
+515 = "Panpour"
+516 = "Simipour"
+538 = "Throh"
+539 = "Sawk"
+550 = "Basculin"
+556 = "Maractus"
+561 = "Sigilyph"
+626 = "Bouffalant"
+631 = "Heatmor"
+632 = "Durant"
+664 = "Scatterbug"
+665 = "Spewpa"
+666 = "Vivillon"
+669 = "Flabébé"
+670 = "Floette"
+671 = "Florges"
+676 = "Furfrou"
+701 = "Hawlucha"
+707 = "Klefki"
+741 = "Oricorio"
+764 = "Comfey"
+774 = "Minior"
+794 = "Buzzwole"
+795 = "Pheromosa"
+796 = "Xurkitree"
+797 = "Celesteela"
+798 = "Kartana"
+805 = "Stakataka"
+806 = "Blacephalon"
+874 = "Stonjourner"
+931 = "Squawkabilly"
+
+# Has several random evolutions, so worth evolving even when evolvenew no longer matches.
+[lists.random_evolutions]
+133 = "Eevee"
+206 = "Dunsparce"
+236 = "Tyrogue"
+265 = "Wurmple"
+366 = "Clamperl"
+420 = "Cherubi"
+744 = "Rockruff"
+848 = "Toxel"
+924 = "Tandemaus"
