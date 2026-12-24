@@ -133,8 +133,8 @@ description = 'Finds untagged Pokémon that might need action.'
 search = '(!#DexEvolve&!#CandyTransfer&evolvenew),(!#&((0*,1*,2*)&legendary,mythical,ultra beasts))'
 
 [[inbox]]
-name = 'KeepInbox'
-description = 'Finds untagged Pokémon that are candidates for keeping or trading.'
+name = 'RegionInbox'
+description = 'Finds untagged regional Pokémon that are candidates for keeping or trading.'
 search = '!#Remote Trade&!#Regional&{regional}'
 
 # --- mistagged ---
