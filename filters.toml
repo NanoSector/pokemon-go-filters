@@ -7,6 +7,7 @@
 #
 #   (...)    brackets, which the game itself does not support
 #   {name}   the Pokédex numbers from [lists.name] below
+#   !{name}  none of those Pokédex numbers
 #
 # Backticks and brackets are fine in descriptions; "|" is not.
 
@@ -40,7 +41,7 @@ search = '0attack&0defense&0hp'
 [[objective]]
 name = 'Event/BG'
 description = 'Pokémon which have a costume, any form of background or were only available during specific events (e.g. Spinda forms).'
-search = 'costume,background'
+search = 'costume,background,{event}'
 
 [[objective]]
 name = 'Rare'
@@ -123,7 +124,7 @@ search = '#KeepOrBetter&count2-'
 [[inbox]]
 name = 'ObjInbox'
 description = 'Finds untagged Pokémon that match Objective criteria.'
-search = '!#Remote Trade&!#Shiny&!#Biggest&!#Level 1&!#Hundo&!#Nundo&!#Event/BG&!#Rare&(shiny,xxl,cp10,4*,(0attack&0defense&0hp),costume,background,{rare})'
+search = '!#Remote Trade&!#Shiny&!#Biggest&!#Level 1&!#Hundo&!#Nundo&!#Event/BG&!#Rare&(shiny,xxl,cp10,4*,(0attack&0defense&0hp),costume,background,{event},{rare})'
 
 [[inbox]]
 name = 'StatusInbox'
@@ -140,12 +141,85 @@ name = 'KeepInbox'
 description = 'Finds untagged Pokémon that are candidates for keeping or trading.'
 search = '!#Remote Trade&!#Regional&{regional}'
 
+# --- mistagged ---
+
+[[mistagged]]
+name = 'Quick check'
+description = 'Pokémon with an objective tag that fit none of the objectives. Misses mix-ups, e.g. a hundo tagged Shiny.'
+search = '#Shiny,#Biggest,#Level 1,#Hundo,#Nundo,#Event/BG,#Rare&!shiny&!xl&!xxl&!cp10&!4*&!0*&!costume&!background&!{event}&!{rare}'
+
+[[mistagged]]
+name = 'Shiny'
+description = ''
+search = '#Shiny&!shiny'
+
+[[mistagged]]
+name = 'Biggest'
+description = 'XL is fine too.'
+search = '#Biggest&!xl&!xxl'
+
+[[mistagged]]
+name = 'Level 1'
+description = ''
+search = '#Level 1&!cp10'
+
+[[mistagged]]
+name = 'Hundo'
+description = ''
+search = '#Hundo&!4*'
+
+[[mistagged]]
+name = 'Nundo'
+description = 'Only shows Pokémon with an IV of 6 or higher, so a "bijnundo" is fine.'
+search = '#Nundo&2attack,3attack,4attack,2defense,3defense,4defense,2hp,3hp,4hp'
+
+[[mistagged]]
+name = 'Event/BG'
+description = ''
+search = '#Event/BG&!costume&!background&!{event}'
+
+[[mistagged]]
+name = 'Rare'
+description = ''
+search = '#Rare&!{rare}'
+
+[[mistagged]]
+name = 'Mega'
+description = ''
+search = '#Mega&!mega1-'
+
+[[mistagged]]
+name = 'AdventureEffect'
+description = ''
+search = '#AdventureEffect&!adventureeffect'
+
+[[mistagged]]
+name = 'DoNotPurify'
+description = 'Does not check the species.'
+search = '#DoNotPurify&!shadow'
+
+[[mistagged]]
+name = 'DexEvolve'
+description = ''
+search = '#DexEvolve&!evolvenew&!{random_evolutions}'
+
+[[mistagged]]
+name = 'Regional'
+description = ''
+search = '#Regional&!{regional}'
+
 # --- Pokédex number lists ---
+
+# Counts as Event/BG without having a costume or background.
+[lists.event]
+201 = "Unown"
+327 = "Spinda"
 
 [lists.rare]
 151 = "Mew"
 251 = "Celebi"
 385 = "Jirachi"
+442 = "Spiritomb"
 479 = "Rotom"
 480 = "Uxie"
 481 = "Mesprit"
@@ -155,12 +229,14 @@ search = '!#Remote Trade&!#Regional&{regional}'
 494 = "Victini"
 647 = "Keldeo"
 648 = "Meloetta"
+718 = "Zygarde"
 719 = "Diancie"
 720 = "Hoopa"
 721 = "Volcanion"
 749 = "Mudbray"
 750 = "Mudsdale"
 771 = "Pyukumuku"
+778 = "Mimikyu"
 789 = "Cosmog"
 790 = "Cosmoem"
 791 = "Solgaleo"
@@ -176,6 +252,8 @@ search = '!#Remote Trade&!#Regional&{regional}'
 891 = "Kubfu"
 892 = "Urshifu"
 893 = "Zarude"
+946 = "Bramblin"
+947 = "Brambleghast"
 950 = "Klawf"
 962 = "Bombirdier"
 968 = "Orthworm"

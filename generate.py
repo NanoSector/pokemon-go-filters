@@ -18,7 +18,7 @@ BUILT_IN_TAGS = {"remote trade"}
 KEYWORDS = {
     "@special", "adventureeffect", "background", "costume", "evolvenew",
     "favorite", "gigantamax", "legendary", "lucky", "mythical", "shadow",
-    "shiny", "ultra beasts", "xxl",
+    "shiny", "ultra beasts", "xl", "xxl",
 }
 PATTERN = re.compile(
     r"[0-4]\*"                             # appraisal stars
@@ -33,14 +33,18 @@ class FilterError(Exception):
 
 
 def fill_lists(search, lists):
-    """Replace {name} with the Pokédex numbers of that list."""
+    """Replace {name} with the Pokédex numbers of that list, and !{name} with
+    none of them."""
 
     def numbers(match):
-        if match[1] not in lists:
+        negated, name = match.groups()
+        if name not in lists:
             raise FilterError(f"unknown list {match[0]}")
-        return ",".join(lists[match[1]])
+        if negated:
+            return "&".join(f"!{number}" for number in lists[name])
+        return ",".join(lists[name])
 
-    return re.sub(r"\{(\w+)\}", numbers, search)
+    return re.sub(r"(!?)\{(\w+)\}", numbers, search)
 
 
 def check_term(term, tags):
@@ -110,7 +114,7 @@ def render(data):
     tags = BUILT_IN_TAGS | {t["name"].lower() for s in TAG_SECTIONS for t in data[s]}
     tables = {}
 
-    for section in (*TAG_SECTIONS, "inbox"):
+    for section in (*TAG_SECTIONS, "inbox", "mistagged"):
         rows = []
         for entry in data[section]:
             name, search = entry["name"], entry.get("search", "")
@@ -136,7 +140,8 @@ def render(data):
             header = ["Name", "Description", "Compact Search String",
                       "Expanded Search String (Usable in Pokémon GO)"]
         else:
-            header = ["Tag", "Description", "Search String"]
+            header = ["Check" if section == "mistagged" else "Tag",
+                      "Description", "Search String"]
         tables[section] = table(header, rows)
     return tables
 
