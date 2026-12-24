@@ -157,6 +157,7 @@ search = '!#Remote Trade&!#Regional&{regional}'
 648 = "Meloetta"
 719 = "Diancie"
 721 = "Volcanion"
+749 = "Mudbray"
 789 = "Cosmog"
 790 = "Cosmoem"
 791 = "Solgaleo"
@@ -165,6 +166,7 @@ search = '!#Remote Trade&!#Regional&{regional}'
 803 = "Poipole"
 890 = "Eternatus"
 893 = "Zarude"
+978 = "Tatsugiri"
 999 = "Gimmighoul"
 
 # Shadows that rank high in raids according to the Pokémon GO Hub tier lists.
@@ -283,7 +285,6 @@ search = '!#Remote Trade&!#Regional&{regional}'
 701 = "Hawlucha"
 707 = "Klefki"
 741 = "Oricorio"
-749 = "Mudbray"
 764 = "Comfey"
 797 = "Celesteela"
 798 = "Kartana"
@@ -292,7 +293,6 @@ search = '!#Remote Trade&!#Regional&{regional}'
 874 = "Stonjourner"
 931 = "Squawkabilly"
 973 = "Flamigo"
-978 = "Tatsugiri"
 
 # Has several random evolutions, so worth evolving even when evolvenew no longer matches.
 [lists.random_evolutions]
