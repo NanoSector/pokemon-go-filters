@@ -146,7 +146,7 @@ search = '!#Remote Trade&!#Regional&{regional}'
 [[mistagged]]
 name = 'Quick check'
 description = 'Pokémon with an objective tag that fit none of the objectives. Misses mix-ups, e.g. a hundo tagged Shiny.'
-search = '#Shiny,#Biggest,#Level 1,#Hundo,#Nundo,#Event/BG,#Rare&!shiny&!xl&!xxl&!cp10&!4*&!0*&!costume&!background&!{event}&!{rare}'
+search = '#Shiny,#Biggest,#Level 1,#Hundo,#Nundo,#Event/BG,#Rare&!shiny&!xl&!xxl&!cp10&!4*&!0*&!costume&!background&!{event}&!{duolingo}&!{rare}'
 
 [[mistagged]]
 name = 'Shiny'
@@ -160,7 +160,7 @@ search = '#Biggest&!xl&!xxl'
 
 [[mistagged]]
 name = 'Level 1'
-description = ''
+description = 'Also shows Pokémon at the lowest level they can be caught or traded at, since those can have more than 10 CP.'
 search = '#Level 1&!cp10'
 
 [[mistagged]]
@@ -170,13 +170,13 @@ search = '#Hundo&!4*'
 
 [[mistagged]]
 name = 'Nundo'
-description = 'Only shows Pokémon with an IV of 6 or higher, so a "bijnundo" is fine.'
+description = 'Only shows Pokémon with an IV of 6 or higher, so a "bijnundo" is fine. Also shows the lowest possible IVs (10/10/10) of Pokémon that cannot be caught in the wild.'
 search = '#Nundo&2attack,3attack,4attack,2defense,3defense,4defense,2hp,3hp,4hp'
 
 [[mistagged]]
 name = 'Event/BG'
 description = ''
-search = '#Event/BG&!costume&!background&!{event}'
+search = '#Event/BG&!costume&!background&!{event}&!{duolingo}'
 
 [[mistagged]]
 name = 'Rare'
@@ -214,6 +214,22 @@ search = '#Regional&!{regional}'
 [lists.event]
 201 = "Unown"
 327 = "Spinda"
+
+# Starters from the Duolingo research (Nov-Dec 2026). The game cannot tell them
+# from regular ones, so only the mistagged checks use this list.
+[lists.duolingo]
+650 = "Chespin"
+653 = "Fennekin"
+656 = "Froakie"
+722 = "Rowlet"
+725 = "Litten"
+728 = "Popplio"
+810 = "Grookey"
+813 = "Scorbunny"
+816 = "Sobble"
+906 = "Sprigatito"
+909 = "Fuecoco"
+912 = "Quaxly"
 
 [lists.rare]
 151 = "Mew"
