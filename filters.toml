@@ -88,17 +88,13 @@ description = 'Pokémon one step away from becoming level 50, kept for upcoming 
 # --- keeper ---
 
 [[keeper]]
-name = 'Dex'
-description = 'The one copy of each species and form that I always keep. Makes sure `/dev/null` never shows the last copy.'
-
-[[keeper]]
 name = 'Regional'
 description = 'Anything that can only be found in a specific region, for example Scatterbugs from non-native regions, or Mr. Mime because it is exclusive to Europe.'
 search = '{regional}'
 
 [[keeper]]
 name = 'KeepOrBetter'
-description = 'Used when I have a 3 star variant of a Pokémon, but also a different variant which is only 2 stars. Those variants get this tag to avoid being transferred.'
+description = "The best copy of a species or form when I don't have a 3 star or better of that same form yet. Protects it from being transferred through `/dev/null`, until I find a better one."
 
 [[keeper]]
 name = 'Reserved'
