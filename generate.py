@@ -52,6 +52,8 @@ def check_term(term, tags):
     if name.startswith("#"):
         if name != "#" and name[1:] not in tags:
             raise FilterError(f"unknown tag {term!r}")
+    elif term.startswith("!") and re.fullmatch(r"[0-4](attack|defense|hp)", name):
+        raise FilterError(f"the game does not support {term!r}, list the other values")
     elif name not in KEYWORDS and not PATTERN.fullmatch(name):
         raise FilterError(f"unknown search term {term!r}")
 

@@ -9,8 +9,10 @@
 #   {name}   the Pokédex numbers from [lists.name] below
 #   !{name}  none of those Pokédex numbers
 #
-# The game misreads an OR with several "!" terms, such as "!a,!b". generate.py
-# refuses those; rewrite them without "!" or with the "!" terms outside the OR.
+# generate.py refuses two things that gave wrong results in the game:
+#
+#   !0attack   "!" before an IV filter; list the other values instead
+#   !a,!b      several "!" terms in one OR; move them outside the OR
 #
 # Backticks and brackets are fine in descriptions; "|" is not.
 
