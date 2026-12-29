@@ -95,6 +95,9 @@ def expand(search, tags):
     clauses = parse_and()
     if tokens:
         raise FilterError(f"unexpected {tokens[0]!r}")
+    for clause in clauses:
+        if sum(term.startswith("!") for term in clause) > 1:
+            raise FilterError(f'the game misreads several "!" in one OR: {",".join(clause)}')
     return "&".join(",".join(clause) for clause in clauses).lower()
 
 
