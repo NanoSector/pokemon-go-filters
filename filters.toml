@@ -110,7 +110,7 @@ description = 'Pokémon reserved for trading with real-life people.'
 [[inbox]]
 name = '/dev/null'
 description = 'The ultimate "trash" filter after going through all inboxes. Skips anything special, even if untagged.'
-search = '0*,1*,2*&!#&count2-&!favorite&!buddy1-&!@special&!shiny&!costume&!background&!shadow&!legendary&!mythical&!ultra beasts&!xxl&!cp10&!lucky&!gigantamax&1attack,2attack,3attack,4attack,1defense,2defense,3defense,4defense,1hp,2hp,3hp,4hp'
+search = '0*,1*,2*&!#&count2-&!favorite&!buddy1-&!@special&!shiny&!costume&!background&!shadow&!legendary&!mythical&!ultra beasts&!xxl&!cp10&!lucky&!gigantamax&!evolvenew&1attack,2attack,3attack,4attack,1defense,2defense,3defense,4defense,1hp,2hp,3hp,4hp'
 
 [[inbox]]
 name = 'Dupes'
