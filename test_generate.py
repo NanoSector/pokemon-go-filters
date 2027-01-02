@@ -36,6 +36,15 @@ class ExpandTest(unittest.TestCase):
             with self.subTest(search), self.assertRaises(FilterError):
                 expand(search, TAGS)
 
+    def test_several_negations_in_one_or_are_refused(self):
+        for search in ("!shiny,!xxl", "(!shiny&lucky),(!xxl&costume)"):
+            with self.subTest(search), self.assertRaises(FilterError):
+                expand(search, TAGS)
+
+    def test_negated_iv_is_refused(self):
+        with self.assertRaises(FilterError):
+            expand("shiny&!0attack", TAGS)
+
     def test_lists(self):
         lists = {"event": {"201": "Unown", "327": "Spinda"}}
         self.assertEqual(fill_lists("shiny,{event}", lists), "shiny,201,327")

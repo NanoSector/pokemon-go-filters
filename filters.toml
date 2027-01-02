@@ -9,6 +9,11 @@
 #   {name}   the Pokédex numbers from [lists.name] below
 #   !{name}  none of those Pokédex numbers
 #
+# generate.py refuses two things that gave wrong results in the game:
+#
+#   !0attack   "!" before an IV filter; list the other values instead
+#   !a,!b      several "!" terms in one OR; move them outside the OR
+#
 # Backticks and brackets are fine in descriptions; "|" is not.
 
 # --- objective ---
@@ -105,7 +110,7 @@ description = 'Pokémon reserved for trading with real-life people.'
 [[inbox]]
 name = '/dev/null'
 description = 'The ultimate "trash" filter after going through all inboxes. Skips anything special, even if untagged.'
-search = '0*,1*,2*&!#&count2-&!favorite&!buddy1-&!@special&!shiny&!costume&!background&!shadow&!legendary&!mythical&!ultra beasts&!xxl&!cp10&!lucky&!gigantamax&!evolvenew&!0attack,!0defense,!0hp'
+search = '0*,1*,2*&!#&count2-&!favorite&!buddy1-&!@special&!shiny&!costume&!background&!shadow&!legendary&!mythical&!ultra beasts&!xxl&!cp10&!lucky&!gigantamax&!evolvenew&1attack,2attack,3attack,4attack,1defense,2defense,3defense,4defense,1hp,2hp,3hp,4hp'
 
 [[inbox]]
 name = 'Dupes'
@@ -130,7 +135,7 @@ search = '!#Remote Trade&!#CandyTransfer&!#Mega&!#AdventureEffect&!#DoNotPurify&
 [[inbox]]
 name = 'ActionInbox'
 description = 'Finds untagged Pokémon that might need action.'
-search = '(!#DexEvolve&!#CandyTransfer&evolvenew),(!#&((0*,1*,2*)&legendary,mythical,ultra beasts))'
+search = '!#DexEvolve&!#CandyTransfer&(evolvenew,(!#&((0*,1*,2*)&legendary,mythical,ultra beasts)))'
 
 [[inbox]]
 name = 'RegionInbox'
